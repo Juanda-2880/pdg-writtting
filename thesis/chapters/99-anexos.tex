@@ -487,7 +487,7 @@ Este anexo expone por qué se eligió cada tecnología de la plataforma frente a
     \addlinespace[4pt]
     MetalLB & kube-vip para servicios y acceso por puerto de nodo & Asigna una dirección IP fija de entrada y la anuncia desde los nodos de servicios, de modo que, si uno se apaga, otro la toma. Funciona con la red Canal. El acceso por puerto de nodo no ofrece una dirección única, y kube-vip solo se instala cuando el plano de control tiene tres nodos. \\
     \addlinespace[4pt]
-    Envoy Gateway & NGINX Gateway Fabric, Traefik y kgateway & Implementa Gateway API, la interfaz de Kubernetes para enrutar el tráfico de entrada, y su versión libre incluye la autenticación con OIDC y con testigos web JSON (JWT, \emph{JSON Web Token}) y el límite de peticiones que la plataforma necesita en la entrada. \\
+    Envoy Gateway & NGINX Gateway Fabric, Traefik y kgateway & Implementa Gateway API, la interfaz de Kubernetes para enrutar el tráfico de entrada, y su versión libre incluye la autenticación con OIDC y con testigos JWT y el límite de peticiones que la plataforma necesita en la entrada. \\
     \addlinespace[4pt]
     Argo CD & Flux & Aplica en el clúster todo lo que está versionado en el repositorio, de modo que redesplegar la plataforma en otra sala consiste en apuntarlo a otra configuración. Frente a Flux, que cumple la misma función, ofrece una interfaz web para seguir el estado de cada aplicación, y la configuración por sala del proyecto ya estaba escrita para él. \\
     \addlinespace[4pt]

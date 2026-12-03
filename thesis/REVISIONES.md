@@ -904,3 +904,35 @@ Las entradas van en orden cronológico, la más reciente al final. No se editan 
 - **Revisó:** Melo088, en el chat; texto validado sin cambios.
 - **Redacción:** Resumen de cuatro párrafos (problema y vacío del estado del arte; propuesta, tres módulos y evaluación; método y fases; avance del POC, entregables e impacto) con 5 palabras clave, y Abstract de un párrafo con el mismo contenido, sin la frase del estado del arte ni la de impacto. Solo usa datos de los caps. 02, 04, 06, 07, 08, 09 y 10, sin citas. No incluye hipótesis porque el cap. 03 se eliminó. Para que el Resumen cupiera en una página, se dejaron 5 palabras clave (sale «infraestructura *on-premise*»).
 - **Verificación:** `make build` OK (79 páginas); cero citas y referencias indefinidas, cero cajas desbordadas; el Resumen ocupa la p. vi y el Abstract la p. vii.
+
+### 2026-12-02 · cap. 01 · Contexto ¶3 · IAsLab nombrado antes de presentarlo
+
+- **Revisó:** Melo088, en el chat (auditoría final); opción «Sin nombrar al IAsLab» aprobada.
+- **F1** (Melo088): «en el contexto hay un problema y es que "Si bien el IAsLab no alcanza esa escal", está mencionando iaslab antes de explicar que es (siguiente parrafo)» → aplicado · «Si bien el IAsLab no alcanza esa escala, ese estudio permite suponer…» → «Aunque esas plataformas operan a una escala mucho mayor que la de un laboratorio universitario, ese estudio permite suponer…». El IAsLab se presenta por primera vez en ¶4, como antes.
+- **Verificación:** `make build` OK (80 páginas); cero citas y referencias indefinidas, cero cajas desbordadas.
+
+### 2026-12-02 · cap. 10 (cap. 9 en el PDF), Resumen, Abstract y Anexo F · Avances hasta el 22 de noviembre
+
+- **Revisó:** Melo088, en el chat (auditoría final). Decisiones: la pasarela de consumo externo queda fuera «con una frase», y la observabilidad apagada se reporta «con causa y plan».
+- **F1** (Melo088): «sobre el capitulo 9, corrigelo para que coincida con lo que se avanzo hasta el 22» → aplicado ·
+  - Fecha de corte: 7 → 22 de noviembre de 2026 (cierre del *sprint* 3), en ¶1 y en `fig:arquitectura-poc`.
+  - ¶ de etapas: dos → tres etapas; sale «sin alterar el orden de las fases ni su duración» y se explica que, sin GPU, el prototipo adelantó la identidad con SAAMFI y la interfaz web y dejó la telemetría de las GPU (prevista para el *sprint* 3) para la sala.
+  - `fig:arquitectura-poc`: «entrada con SAAMFI» en la plataforma propia, «métricas y registros, apagados» en datos y observabilidad, y las peticiones a los modelos pasan por la API (flechas entrada → plataforma → motores).
+  - Segunda etapa: la publicación en la dirección usuario/despliegue, `fig:flujo-despliegue` y el proveedor de identidad local se fechan «al cierre de esta etapa».
+  - Sección nueva `sec:avance-etapa3`, «Tercera etapa: identidad institucional y acceso a los modelos» (7 a 22 de noviembre): copia de pruebas de SAAMFI construida desde su código, verificación del testigo JWT y traducción aislada de roles, lo verificado en el POC; chat de prueba por la API y retiro de las rutas directas a los motores de lenguaje (21 de noviembre); una frase deja fuera del alcance el acceso desde herramientas externas; apagado de la observabilidad del 17 de noviembre, con su causa y la condición para encenderla.
+  - §Reuniones de seguimiento: la indicación del tutor del 26 de octubre sobre SAAMFI.
+  - §Estado: «Estado a la fecha de corte», al 22 de noviembre, con la observabilidad apagada y el motor para modelos que no son de lenguaje entre lo pendiente.
+  - Resumen y Abstract: «hasta su consumo por una API compatible con OpenAI, con cuotas, registros y métricas por usuario» → «hasta su consulta a través de la API de la plataforma, con cuotas por usuario y con la autenticación verificada sobre una copia de pruebas de SAAMFI» (y su equivalente en inglés).
+  - Anexo F: JWT ya no se define en la fila de Envoy Gateway, porque su primer uso pasa al cap. 10.
+- **Fuera del documento, a propósito:** LiteLLM, las llaves de API y los límites por usuario, porque implementan RSC-10 a RSC-16 (`project-context/requirements.md` §3.2, *Sin compromiso*).
+- **Hechos registrados primero en `project-context/`:** `documentation.md`, sección nueva «POC third stage (as built, 2026-11-07 to 2026-11-22)», con sus fuentes en el repositorio de implementación (`master` al 2026-11-23); `technologies.md` §B.1 y los dos README registran que la implementación usa LiteLLM solo para el consumo externo.
+- **Verificación:** `make build` OK (80 páginas); cero citas y referencias indefinidas, cero cajas desbordadas; el Resumen sigue en una página (p. vi); `grep` de estilo sin hallazgos en el texto nuevo.
+
+### 2026-12-02 · caps. 04 y 06, glosario · Correcciones puntuales de la auditoría final
+
+- **Revisó:** Melo088, en el chat; las cuatro sugerencias aprobadas por selección.
+- **S1** (IA) → aplicado · cap. 04, objetivo específico 4: «definidos en el \cref{sec:marco-conceptual}» imprimía «en el Sección 4.8»; pasa a «en la».
+- **S2** (IA) → aplicado · cap. 06, §5.5: *proxy* y dos *tokens* en cursiva (regla de `skills/writting-tools/ortografia-rae.md` §2).
+- **S3** (IA) → aplicado · glosario: «Desplegar» antes de «Expropiación» (orden alfabético).
+- **S4** (IA) → aplicado · cap. 06, §5.6: «vLLM no produjo buenos resultados, y la mejor opción fue una compilación de \emph{llama.cpp} ajustada a ese \emph{hardware}» → «vLLM obtuvo un rendimiento inferior al de una compilación de \emph{llama.cpp} ajustada a ese \emph{hardware}, que resultó la mejor opción». Cierra la parte «es informal» de la corrección del tutor del 2026-11-14, que la entrada del 2026-11-15 había dejado sin tocar.
+- **Verificación:** `make build` OK (80 páginas).
